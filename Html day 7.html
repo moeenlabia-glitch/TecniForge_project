@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Day 7 - JavaScript Basics</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2457a7;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px #ccc;
+        }
+        h3 {
+            color: #2457a7;
+        }
+        p {
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Day 7 - JavaScript Basics</h1>
+
+<div class="box">
+    <h3>Exercise 1: Variables and Data Types</h3>
+    <p id="ex1"></p>
+</div>
+
+<div class="box">
+    <h3>Exercise 2: Operators</h3>
+    <p id="ex2"></p>
+</div>
+
+<div class="box">
+    <h3>Exercise 3: If / Else</h3>
+    <p id="ex3"></p>
+</div>
+
+<div class="box">
+    <h3>Exercise 4: Loops</h3>
+    <p id="ex4"></p>
+</div>
+
+<div class="box">
+    <h3>Exercise 5: Functions</h3>
+    <p id="ex5"></p>
+</div>
+
+<script>
+
+// Exercise 1: Variables and Data Types
+
+let name = "Laiba";
+let age = 22;
+let isStudent = true;
+
+document.getElementById("ex1").innerHTML =
+    "Name: " + name +
+    "<br>Age: " + age +
+    "<br>Student: " + isStudent +
+    "<br>Data Types: String, Number, Boolean";
+
+
+// Exercise 2: Operators
+
+let a = 20;
+let b = 10;
+
+document.getElementById("ex2").innerHTML =
+    "Addition: " + (a + b) +
+    "<br>Subtraction: " + (a - b) +
+    "<br>Multiplication: " + (a * b) +
+    "<br>Division: " + (a / b) +
+    "<br>Modulus: " + (a % b);
+
+
+// Exercise 3: If / Else
+
+let marks = 75;
+let result;
+
+if (marks >= 50) {
+    result = "Pass";
+} else {
+    result = "Fail";
+}
+
+document.getElementById("ex3").innerHTML =
+    "Marks: " + marks +
+    "<br>Result: " + result;
+
+
+// Exercise 4: Loops
+
+let output = "";
+
+for (let i = 1; i <= 5; i++) {
+    output += "Number: " + i + "<br>";
+}
+
+document.getElementById("ex4").innerHTML = output;
+
+
+// Exercise 5: Functions
+
+function addNumbers(x, y) {
+    return x + y;
+}
+
+let answer = addNumbers(15, 25);
+
+document.getElementById("ex5").innerHTML =
+    "First Number: 15" +
+    "<br>Second Number: 25" +
+    "<br>Sum: " + answer;
+
+</script>
+
+</body>
+</html>
