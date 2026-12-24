@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #2457a7;
+        }
+
+        label {
+            display: block;
+            margin: 14px 0 7px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        .options label {
+            display: inline-block;
+            margin: 8px 16px 8px 0;
+            font-weight: normal;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 5px;
+            background: #2457a7;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #173e7d;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #2457a7;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f6fc;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Student Registration Form</h1>
+
+        <form id="registrationForm">
+            <label for="fullName">Full Name:</label>
+            <input type="text" id="fullName" name="fullName"
+                   placeholder="Enter your full name" required>
+
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label for="course">Select Course:</label>
+            <select id="course" name="course" required>
+                <option value="">-- Choose a course --</option>
+                <option value="Web Development">Web Development</option>
+                <option value="Python Programming">Python Programming</option>
+                <option value="Graphic Designing">Graphic Designing</option>
+                <option value="Cyber Security">Cyber Security</option>
+            </select>
+
+            <label>Gender:</label>
+            <div class="options">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+                <label><input type="radio" name="gender" value="Other"> Other</label>
+            </div>
+
+            <label>Skills:</label>
+            <div class="options">
+                <label><input type="checkbox" name="skills" value="HTML"> HTML</label>
+                <label><input type="checkbox" name="skills" value="CSS"> CSS</label>
+                <label><input type="checkbox" name="skills" value="JavaScript"> JavaScript</label>
+                <label><input type="checkbox" name="skills" value="Python"> Python</label>
+            </div>
+
+            <label for="messageBox">About Yourself:</label>
+            <textarea id="messageBox" name="messageBox" rows="4"
+                      placeholder="Write a few words about yourself" required></textarea>
+
+            <button type="submit">Submit Registration</button>
+            <p id="message" aria-live="polite"></p>
+        </form>
+
+        <h2>Registered Students</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Gender</th>
+                        <th>Skills</th>
+                        <th>About</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                    <!-- Submitted student records will appear here. -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const studentTable = document.getElementById("studentTable");
+        const message = document.getElementById("message");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            // Check that at least one skill is selected.
+            const selectedSkills = document.querySelectorAll(
+                'input[name="skills"]:checked'
+            );
+
+            if (selectedSkills.length === 0) {
+                alert("Please select at least one skill.");
+                return;
+            }
+
+            const name = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const course = document.getElementById("course").value;
+            const gender = document.querySelector(
+                'input[name="gender"]:checked'
+            ).value;
+            const skills = Array.from(selectedSkills)
+                .map(function(skill) { return skill.value; })
+                .join(", ");
+            const about = document.getElementById("messageBox").value.trim();
+
+            const row = studentTable.insertRow();
+
+            [name, email, course, gender, skills, about].forEach(function(value) {
+                const cell = row.insertCell();
+                cell.textContent = value;
+            });
+
+            message.textContent = "Registration submitted successfully!";
+            form.reset();
+        });
+    </script>
+
+</body>
+</html>
